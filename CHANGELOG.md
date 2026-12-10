@@ -2,6 +2,19 @@
 
 Every change, in plain language.
 
+## 1.2.0, Christmas
+
+> **Milo says:** New updates! My brain got an upgrade: I ask you first before anything goes to my brain, and you can pick other brains too, like OpenAI and Gemini. I also got a new, more expressive face in EchoAvatar, with eyes, eyebrows and a mouth, and I react to a lot more emojis. Plus, the swarm got a full makeover, and it's epic! Three new voices join us: Santa, the Elf and Blitzen. Guess what? Each one has an EchoLive effect to match, with sprites and backgrounds, and its own theme in our new extension, EchoThemes, where you can glam up your editor and give your folders and files a full makeover. If you ever need a break, try the new Visual ASMR drawer, with videos to help you chill. And to chat with your friends privately, meet EchoChat, my new message app: chat and send files with the friends you choose, encrypted, and never through our servers. Check the docs to learn more, and remember, you can always ask me in my office. Happy holidays!
+
+- **Milo asks before anything goes to his brain.** One plain question, naming the company your words go to ("Claude, by Anthropic", "OpenAI", "Ollama on your computer"). He asks again when those words or the company change, never for a new model from the same company. Say no and nothing is sent. Every way in asks the same: Milo's bar, his button, his window and a question in an EchoLive call. **Turn Milo's brain off** in the menu, or turning his brain off in EchoAvatar, turns it off everywhere.
+- **More brains to choose from.** Besides Copilot, Ollama and Claude: OpenAI, Google Gemini, Grok, Perplexity, Kimi, DeepSeek, Mistral, Cohere, OpenRouter, or an address you type, each with your own key in VS Code's secret store. A named provider always uses its own address; your own address must be https, or a server on your computer.
+- **Reminders by your yes.** When you ask Milo for a reminder, his card asks once, and your yes, out loud or with a tap, sets it, with Undo. One per answer. How a sentence is phrased never sets a reminder on its own.
+- **You approve, never Milo.** Asked to approve or forget a note, Milo opens your Inbox, where only your own click does it.
+- **Your words stay out of the log.** The Output channel no longer shows your questions, Milo's answers or a note's words, only their length and which brain answered. A note you pick in Ask Milo opens in a pop-up instead. Turning Milo's brain off while he's answering stops the next step, and only EchoMemory's own question can turn his brain on.
+- **Hello first.** When a new release arrives, Milo says hello by the name you gave him, or "Hello, Code Peep!", before what's new.
+- **A cheaper Claude brain.** The part of Milo's question that stays the same is cached for a few minutes, so a multi-step answer costs less. Anthropic keeps that copy for up to 5 minutes, for your own workspace only.
+- **Steadier underneath.** Notes saved by a newer EchoMemory are kept and skipped, never set aside as broken. "N reminders due" is said once per computer, not once per editor. A recording's file name is shown only when every system reads it the same way. The session-limit step follows Claude Code's settings folder when you've moved it.
+
 ## 1.1.0, Thanksgiving
 
 > **Milo says:** Hello Code Peeps! Three new voices joined us: the Pilgrim, the Pumpkin and a Turkey, and I dress up as each of them. You can preview any voice before you pick it, and OpenAI and Fish Audio voices can read to you with your own key. I keep your days now too: reminders, a calendar, meetings and countdowns to the holidays, and you can choose Claude as my brain. And a brand new extension: meet EchoLive, video meetings right inside your editor, with screen sharing, chat and files, and I can join you in the room. Happy Thanksgiving, Code Peeps!

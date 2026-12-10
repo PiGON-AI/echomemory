@@ -67,8 +67,9 @@ in the package, so Milo stays light.
 ## Milo says what's new
 
 The first time a window opens after EchoVoice, EchoAvatar, EchoMemory or
-EchoLive updates, Milo says what the release brings, in his own voice, and a
-notification offers the full release notes, read from each extension's own
+EchoLive updates, Milo says hello (by the name you gave him, or "Hello, Code Peep!") and
+what the release brings, in his own voice, and a notification offers the full
+release notes, read from each extension's own
 notes on your machine. He says it once per release on a machine, however many
 windows or editors you have open. **What's new, Milo?** in the EchoMemory menu opens
 the same page any time.
@@ -76,8 +77,8 @@ the same page any time.
 ## Reminders, the calendar and countdowns
 
 - **Reminders:** **Pin a reminder** from the menu, or ask Milo ("remind me
-  in 2 minutes to check the build"): asking is the yes, so he sets it at once,
-  says the moment back, and offers Undo. He rings it at the time you chose,
+  in 2 minutes to check the build"): his card asks, and one yes, out loud or
+  with a tap, sets it and offers Undo. He rings it at the time you chose,
   while VS Code is open: his window shows it and he says it. Mark it Done, or
   snooze it for 10 minutes, 1 hour, or until tomorrow at 9 am.
 - **Ask about your days:** "what meetings did I have today?", "what's on
@@ -137,12 +138,26 @@ your Inbox.
 Copilot (the Antigravity IDE, Cursor, Windsurf), or in VS Code if you prefer,
 it's your own **Ollama**: a model downloaded on your machine, or Ollama's
 hosted models with your API key. Or **Claude**, with your own Anthropic API
-key, billed to your Anthropic account; Milo never picks it by himself.
-**Choose Milo's brain model** offers three choices: Claude, Copilot or
-Ollama. Ollama then shows a Recommended model and every model you have, with
+key, billed to your Anthropic account; Milo never picks it by himself. Or
+**another provider** with your own key: OpenAI, Google Gemini, Grok,
+Perplexity, Kimi, DeepSeek, Mistral, Cohere, OpenRouter, or an address you
+type (https, or a server on your own computer).
+**Choose Milo's brain model** offers the choices, and **Choose Another
+Provider for Milo's Brain** picks one of those. Ollama then shows a Recommended model and every model you have, with
 its size and one line saying where your words go, or asks for your Ollama key
 first when there is nothing to choose. Keys are kept in VS Code's secret store,
 never in settings.
+
+<img src="images/brain-choice.png" width="420" alt="Choose Milo's brain: Claude with your own Anthropic API key, Copilot in this editor (today), Ollama on this machine or hosted with your key, and Another provider: OpenAI, Gemini, Grok, Kimi and more" />
+
+<img src="images/brain-providers.png" width="420" alt="Choose another provider for Milo's brain: OpenAI, Google Gemini, Grok (xAI), Perplexity (talk only), Kimi (Moonshot), DeepSeek, Mistral, Cohere, OpenRouter and Custom (OpenAI-compatible), each with your own key, billed to your own account" />
+
+**Milo asks first.** Before anything of yours goes to a brain, Milo asks you
+once, in a sentence that names the company your words go to. He asks again
+when those words or the company change (a new model from the same company
+doesn't ask again). Say no and nothing is sent. **Turn Milo's brain off** in the
+EchoMemory menu, or turning his brain off in EchoAvatar, turns it off
+everywhere until you allow it again.
 
 ## Privacy, concretely
 
@@ -195,10 +210,12 @@ that's a bug: tell us.
 | Milo's security check | A first pass over your repository, as a report in your Inbox |
 | Show my Claude Code usage | Opens Claude Code's own panel, where Account and Usage shows the live numbers |
 | Watch my Claude Code session limit | A heads-up before you run out (opt-in) |
-| EchoMemory: Choose Milo's brain model | Pick the model Milo thinks with (Ollama, or Claude); size and where it runs shown |
+| EchoMemory: Choose Milo's brain model | Pick what Milo thinks with: Copilot, Ollama, Claude or another provider; size and where it runs shown |
 | EchoMemory: Set / Clear Ollama API key | For Ollama's hosted models; kept in the secret store |
 | EchoMemory: Set / Clear Anthropic API key (Claude brain) | Your own key for the Claude brain; checked with Anthropic, kept in the secret store |
 | EchoMemory: Choose Milo's Claude model | The Claude model Milo thinks with, from the ones your key can use |
+| EchoMemory: Choose Another Provider for Milo's Brain | OpenAI, Gemini, Grok and more, or your own address, with your own key in the secret store |
+| EchoMemory: Turn Milo's brain off | Nothing goes to any brain until you allow it again |
 | Forget contacts (kept on this machine) | Forget one, several or all of the people you invited in EchoLive |
 | Get help from Milo | Milo's office, inside VS Code |
 | Meet EchoMemory | Milo's film and a few quick tips |
@@ -215,6 +232,9 @@ that's a bug: tell us.
 | `echomemory.brainHost` | `http://127.0.0.1:11434` | Where your Ollama answers. Keep it on this machine unless you know the host |
 | `echomemory.brainModel` | empty | The Ollama model, set by Choose Milo's brain model |
 | `echomemory.brainRoute` | `local` | Through your Ollama (local) or Ollama's servers with your key (hosted); set by the picker |
+| `echomemory.providerId` | empty | The provider for **another provider**; set by Choose Another Provider |
+| `echomemory.providerModel` | empty | The model on that provider; each turn is billed to your account there |
+| `echomemory.providerBaseUrl` | empty | Custom address only: https, or http on this machine |
 
 ## Questions people ask
 

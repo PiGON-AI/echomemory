@@ -69,8 +69,8 @@ page changes nothing he remembers.
 ### Reminders, the calendar and countdowns
 
 - **Pin a reminder** from the menu, or just ask Milo: "remind me in 2 minutes
-  to check the build." Asking is the yes, so he sets it at once, says the
-  moment back, and the notification offers Undo. He rings it at that time,
+  to check the build." His card asks, and one yes, out loud or with a tap,
+  sets it; the notification offers Undo. He rings it at that time,
   while VS Code is open: his window shows it and he says it. You mark it
   Done, or snooze it for 10 minutes, 1 hour, or until tomorrow at 9 am.
 - **Ask about your days**: "what meetings did I have today?", "what's on
@@ -140,8 +140,10 @@ guide, and offers Milo's office (inside VS Code) for anything deeper.
   server.
 - **Milo's brain is the one exception.** When you talk to Milo, what you
   say, and any notes he reads to answer you, go to the brain you chose: your
-  own Copilot, your own Ollama (on your machine, or hosted with your key), or
-  Claude with your own Anthropic key (billed to your Anthropic account).
+  own Copilot, your own Ollama (on your machine, or hosted with your key),
+  Claude with your own Anthropic key (billed to your Anthropic account), or
+  another provider with your own key (OpenAI, Gemini and more). Milo asks you
+  first, naming the company, and again whenever that changes.
   **Ask Milo** never uses a brain.
 - **Reminders, the calendar and contacts are kept on this machine.** When
   you ask Milo about your days, the reminders and meetings he reads to answer

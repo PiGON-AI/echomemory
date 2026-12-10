@@ -27,11 +27,12 @@ their Inbox until they approve it.
 - **`.milo/` ignores itself in git.** Nothing in it is committed.
 - **Read it only if they ask you to.** It is their notebook.
 - **Ask Milo uses no AI**; talking to Milo uses the brain the person chose
-  (their Copilot, their Ollama, local or hosted, or Claude with their own
-  Anthropic API key, billed to their Anthropic account), and that brain sees
-  what they say and the notes Milo reads to answer.
-- **Ask Milo for a reminder and it is set at once** (asking is the yes; the
-  notification offers Undo). He also answers questions about the calendar and
+  (their Copilot, their Ollama, local or hosted, Claude with their own
+  Anthropic API key, or another provider with their own key), only after they
+  allowed it in a question naming the company, and that brain sees what they
+  say and the notes Milo reads to answer.
+- **Ask Milo for a reminder and his card asks once** (one yes, out loud or
+  with a tap, sets it; the notification offers Undo). He also answers questions about the calendar and
   past EchoLive calls from his own doors.
 - **Reminders ring only while the editor is open.** Pin a reminder, My
   reminders, and the Calendar tab in Milo's Memory. Reminders live in
@@ -50,8 +51,8 @@ their Inbox until they approve it.
 2. Memory is turned on for this project (the bottom-bar **EchoMemory** item
    offers it).
 3. For talking to Milo: Copilot is signed in, an Ollama model is chosen, or
-   Claude is chosen with a working Anthropic API key (**Choose Milo's brain
-   model**).
+   Claude or another provider is chosen with a working key (**Choose Milo's
+   brain model**), and the person allowed the brain when Milo asked.
 4. **Show the EchoMemory log** in the menu shows what happened, step by step.
 5. Still stuck: **Report a problem** in the menu, or milo@echotools.dev.
 

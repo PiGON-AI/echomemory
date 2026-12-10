@@ -67,10 +67,15 @@ regardless of this file.
   user chose, Copilot through `vscode.lm` in VS Code, their Ollama (local
   host, loopback by default, or Ollama's hosted API with a key kept in
   `SecretStorage`), or Claude through Anthropic's API with the user's own key
-  (also in `SecretStorage`, never chosen automatically), with the newest notes from `notes.md` (capped), a closed
+  (also in `SecretStorage`, never chosen automatically), or another
+  OpenAI-compatible provider with the user's own key (a named preset uses its
+  own address; a custom address must be https, or http on loopback), only after
+  the user allowed it in a modal naming the company (asked again when the
+  sentence or the company changes), with the newest notes from `notes.md` (capped), a closed
   list of doors and the control words; reads and body actions run on the
-  user's word, a note in the user's words, an approval or a forget comes back
-  as a proposal, and a note Milo writes waits in the Inbox. Every spoken line
+  user's word, a note or a reminder in the user's words comes back as a
+  proposal that runs only on the user's yes (one reminder per answer), Milo
+  never approves or forgets a note, and a note Milo writes waits in the Inbox. Every spoken line
   goes to EchoVoice's `speakText` with `source: "milo"`.
 - The talk kit, the same for both brains: read-only tools (`memory_query`,
   `memory_read`, `command_lookup`, `repo_glance` with names only and never
@@ -92,8 +97,10 @@ regardless of this file.
   the live numbers are; EchoMemory never reads a Claude login or token.
 - Privacy: no telemetry; the only network code is `src/ollama.ts`, used
   solely for the Ollama brain the user chose (their host, or ollama.com with
-  their key), and `src/claudeTalk.ts`, used solely for the Claude brain the
-  user chose (Anthropic's API, their key); a guard fails the package if
+  their key), `src/claudeTalk.ts`, used solely for the Claude brain the
+  user chose (Anthropic's API, their key, with prompt caching), and
+  `src/providerWire.ts`, used solely for the other provider the user chose
+  (its address, their key); a guard fails the package if
   network code appears elsewhere. The
   complete write-list is DISCLOSURES.md, which describes the release as
   shipped and is a bug if it disagrees with the code.

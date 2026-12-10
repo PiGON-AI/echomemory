@@ -18,12 +18,14 @@ Your notes, the Inbox, Ask Milo and the summaries make no network connection
 at all; the guide Milo answers from ships inside the package. Nothing you
 write, save, approve, or ask ever leaves your machine through us.
 
-Two files in the extension can open a connection, each only for the brain
+Three files in the extension can open a connection, each only for the brain
 you chose (see **Milo's brain** below). With an **Ollama** brain, one speaks
 to the Ollama host you set (this machine by default) and, only if you stored
 an Ollama API key, to `ollama.com`. With a **Claude** brain, the other speaks
-to Anthropic's API with your own Anthropic API key. A guard fails the package
-if network code appears anywhere else.
+to Anthropic's API with your own Anthropic API key. With **Another provider**
+(below), a third file speaks to the provider you choose, with your own key for
+it. A guard fails the package if network code appears
+anywhere else.
 
 The other things *you* can start that leave the machine, through programs that
 are not us, are named in **What leaves your machine, and through whom** below.
@@ -39,7 +41,8 @@ Two things do touch your AI coding tools, both optional and both in the
 Storage table below:
 
 - **The session-limit step** adds one status-line step to Claude Code's
-  settings (`~/.claude/settings.json`), only after you answer **Watch it**, and
+  settings (`~/.claude/settings.json`, or `settings.json` in the folder
+  `CLAUDE_CONFIG_DIR` names when you set it), only after you answer **Watch it**, and
   puts your own status line back when you stop it or uninstall.
 - **Your usage**: when you ask how much you have left, Milo reads the limit
   numbers Codex writes into its own session files under `~/.codex/sessions/`.
@@ -61,7 +64,7 @@ goes to a brain, and which brain depends on your editor and your settings:
   Code's language-model API, under VS Code's own consent dialog and your plan.
   What goes: your sentence, the last three exchanges of this conversation (kept
   in memory for ten quiet minutes, never written anywhere), your newest notes
-  (printed from his records, as `notes.md` shows them), Milo's doors and control words, and whatever Milo's
+  (printed from his records, as `notes.md` shows them), Milo's commands and control words, and whatever Milo's
   read-only tools return when the brain calls them (see **What leaves your
   machine** below: your notes, the command guide, and the names and scripts of
   your repository, never a file's contents). Which Copilot model: the one you
@@ -84,6 +87,12 @@ goes to a brain, and which brain depends on your editor and your settings:
 - **Claude (your own Anthropic API key)**: only if you choose it. The same
   text goes to Anthropic's API under your own key and is billed to your
   Anthropic account at the model's price; we never see the key or the bill.
+  To make each answer cheaper, Milo asks Anthropic to **cache** the start of
+  the prompt that stays the same between questions (his instructions, his
+  commands and your notes; never the date, time or your question). Anthropic
+  keeps that cached copy for up to 5 minutes after it was last used, for your
+  own workspace only, so the next step or question reads it at a fraction of the
+  price. The Output channel shows only the token counts of each step.
   The key lives in VS Code's **secret store**, like the Ollama key; **Set
   Anthropic API key** checks it with Anthropic (by listing the models it can
   use, which costs nothing) and stores it only if Anthropic accepts it, and
@@ -95,6 +104,19 @@ goes to a brain, and which brain depends on your editor and your settings:
   differ a lot between models (the newest is not the cheapest); nothing is
   chosen for you.
   Claude is never a fallback: Milo uses it only when you picked it.
+- **Another provider (your own API key)**: only if you choose
+  it with **Choose Another Provider for Milo's Brain**: OpenAI, Google Gemini,
+  Grok, Perplexity, Kimi, DeepSeek, Mistral, Cohere, OpenRouter, or a Custom
+  OpenAI-compatible address. The same text goes to that company's API under
+  your own key and is billed to your account there; we never see the key or the
+  bill. Each key lives in VS Code's **secret store**, one per provider, and is
+  saved only after the Test (one tiny request) gets an answer. The Test also
+  tells you whether that model can use Milo's tools; if it can't, Milo talks
+  but presses no buttons, and says so. A named provider always uses its own
+  address, written in the code; only Custom uses the address you type. A Custom
+  address must be `https`, or `http` only on this machine. Errors are logged by
+  kind and status, never with what the provider sent back. Never a fallback:
+  Milo uses it only when you picked it.
 
 The brain is also told the real date and time from your machine's clock, with
 your time zone's name ("Saturday, October 3, 2026, 9:28 am Pacific Time"), so
@@ -102,10 +124,13 @@ your time zone's name ("Saturday, October 3, 2026, 9:28 am Pacific Time"), so
 you are; the time zone is as close as Milo gets, on purpose.
 
 Which brain is on is never hidden: Milo's strip in EchoAvatar's window says
-"brain on" with the brain in brackets, Copilot, Ollama local, Ollama cloud or
-Claude, and every answer in the Output channel names the brain that gave it.
-All four are your own; Copilot, Ollama cloud and Claude send your words off
-the machine, Ollama local keeps them on it.
+"brain on" with the brain in brackets, Copilot, Ollama local, Ollama cloud,
+Claude or the provider you chose, and every answer in the Output channel names
+the brain that gave it. The Output channel never shows your question, Milo's
+answer or a note's words: only their length, how many actions ran, and which
+brain answered. All of them are your own; Copilot, Ollama cloud, Claude
+and another provider send your words off the machine, Ollama local keeps them
+on it.
 
 **Choose Milo's brain model** lists the models your Ollama has and, with a
 key, the hosted ones. A **Recommended** line at the top names one model and
@@ -113,26 +138,52 @@ its price in plain words (a hosted 20B-class model when you have a key: fast,
 words leave the machine like Copilot's; otherwise the local model nearest
 8 GB: private, slower); nothing is chosen for you. Below it, every model with
 its size and one line saying where your words go. A model that does not
-advertise tool calling gets a warning: Milo can answer with it but may not be
-able to open his doors. Whatever the brain, the rules hold: anything Milo
+advertise tool calling gets a warning: Milo can answer with it, but he may not be able to do what you ask, like setting a reminder or dancing. Whatever the brain, the rules hold: anything Milo
 says about your notes comes only from what his tools returned, naming the
-note it came from; reads and Milo's body run on your word; a reminder you
-clearly ask for at Milo's bar, with your message opening on the ask ("remind
-me...", "set a reminder...") and no "no" anywhere in it, is set at once (asking
-is the yes; up to three in one answer), and its notification offers Undo,
-while any other reminder, such as one from a question, a quote, a call or
-text a tool returned, comes as a card and waits for your yes;
-a note in your own words, an approval or a forget comes back as a proposal
-and runs only on your yes; a note Milo writes for you waits in your Inbox; and if the brain returns
+note it came from; reads and Milo's body run on your word; every reminder
+Milo offers comes as a card and is set only when you say yes, out loud or with
+a tap, one per answer, never because of how your words were phrased; the
+moment it is set, its notification offers Undo;
+a note in your own words comes back as a proposal and runs only on your yes;
+Milo never approves or forgets a note himself; a note Milo writes for you waits in your Inbox; and if the brain returns
 nothing usable, a fixed line is spoken rather than an invention. If the brain
 says it did something but no door ran, Milo replaces its sentence with the
 truth. Small local models are weaker at quoting and at calling tools than
 Copilot; we say so here rather than let you find out.
 
-When you turn Milo's brain on, EchoAvatar asks first, in these words, the same
-sentence this page stands behind:
+Before anything of yours goes to a brain, Milo asks you once, in these words,
+with the company your words go to named in the sentence:
 
-> Your words are turned into text on your machine. When his brain is on, that text goes to the model you chose for his brain (Copilot in VS Code, Ollama on your computer or in Ollama's cloud, or Claude with your own Anthropic API key), together with what Milo needs to answer: your saved notes, today's date and time, EchoTools' guides, and, only when a question needs them, your reminders and calendar (meetings and calls included), your project's file and script names, its own commands and skills, and your usage numbers. Nothing else leaves.
+> Your words are turned into text on your machine. When Milo's brain is on, that text goes to *the company you chose*, together with what Milo needs to answer: your saved notes, today's date and time, EchoTools' guides, and, only when a question needs them, your reminders and calendar (meetings and calls included), your project's file and script names, its own commands and skills, and your usage numbers. Nothing else leaves.
+
+- **Who is named.** Claude, by Anthropic; GitHub Copilot in your editor (and,
+  when Copilot can't answer and you set Ollama as its fallback, that Ollama
+  too); Ollama on your computer, Ollama (ollama.com), or Ollama at the host you
+  set; the provider you chose under **Another provider**, where OpenRouter is
+  named as passing it on to the model's maker; for a custom address, its host
+  as you typed it. A model's name is never in the sentence.
+- **Asked again** whenever its words change or the company does, including a
+  new custom address. A new model from the same company doesn't ask again.
+- **Every way in asks the same.** Milo's bar, EchoAvatar's button, Milo's
+  window and a question asked in an EchoLive call all pass the same check. If
+  you say no, nothing is sent, and Milo says "Milo's brain is off until you
+  allow it. Nothing was sent." If you say yes while a question waits, that
+  question is sent.
+- **Where the yes is kept.** In the editor's own storage for EchoMemory, on
+  this machine only: not a setting, so settings sync doesn't carry it to
+  another computer and a project's settings can't fake it. A yes is kept only
+  from EchoMemory's own question: when EchoAvatar's button asks, EchoMemory
+  shows the question itself, so no other extension can record a yes through
+  EchoMemory's commands without you seeing it. What it can't stop: an
+  extension you've installed runs with your rights in the editor, and could
+  reach a brain or your keys on its own. That's true of every extension.
+- **Turning it off.** **Turn Milo's brain off** in the EchoMemory menu, or
+  turning off Milo's brain in EchoAvatar, turns it off everywhere until you
+  allow it again. Milo checks again before each step of an answer, so turning
+  it off while he's answering sends nothing more.
+- **What needs no yes,** because none of your words go out: checking an API
+  key (Claude lists the models it can use; another provider gets one fixed
+  test line), and listing Ollama's models.
 
 The notes Milo hands the brain are printed from his records, never read off
 `notes.md` on disk, so editing that page changes nothing the brain sees.
@@ -173,8 +224,8 @@ do:
   chose the meeting's transcript, in parts, with **everyone's lines, not
   only yours**. Lines are collected only while Milo takes notes, and the
   other people see "Milo is taking notes" on their screen before he hears a
-  word. If your brain is an online service (Copilot, Ollama's hosted models
-  or Claude), the transcript goes to it; with Ollama on your machine, it
+  word. If your brain is an online service (Copilot, Ollama's hosted models,
+  Claude or another provider), the transcript goes to it; with Ollama on your machine, it
   stays with you. The draft then waits in your Inbox like any meeting note.
 - **Read a time** (`echomemory.whenIs`): turns words like "tomorrow at 3 pm"
   into a moment, by date math.
@@ -193,16 +244,16 @@ Nothing below exists until the action in the **when** column happens.
 
 | what | where | when | remove it |
 |---|---|---|---|
-| **Your notes and reminders.** `entries/` (one small file per note, append-only; an approve or a forget is its own file, so history is never rewritten), `user/` (what is yours alone, kept the same way: your reminders, one small file each, where a Done, a snooze or an Undo is its own file, and the name you told Milo to call you), `notes.md` (a readable page Milo prints from the records; never the source of truth, and editing it changes nothing he remembers), `sessions/` (Milo's summaries), `runtime/` (locks, operation ids, `rang/` (one small marker per reminder that has rung, so two windows never ring the same one; cleared when the reminder is done), `misses.jsonl` (each question Milo could not answer or do, with his reply, so you can see what he should learn next; it never leaves the machine), `ratings.jsonl` (each 👍 or 👎 you give an answer, with the question, the answer and the brain), and `quarantine/` for a corrupt record set aside, never silently dropped). Every record carries **who wrote it** (the name you told Milo for your own notes, or "you", never your operating-system login; "Milo" for a note he proposed) and **when** | `<your project>/.milo/` | Only after you turn memory on for that project | Delete the folder. EchoMemory never deletes your notes: not on uninstall, not on Forget (a forgotten note stays as history and stops showing and recalling) |
+| **Your notes and reminders.** `entries/` (one small file per note, append-only; an approve or a forget is its own file, so history is never rewritten), `user/` (what is yours alone, kept the same way: your reminders, one small file each, where a Done, a snooze or an Undo is its own file, and the name you told Milo to call you), `notes.md` (a readable page Milo prints from the records; never the source of truth, and editing it changes nothing he remembers), `sessions/` (Milo's summaries), `runtime/` (locks, operation ids, `rang/` (one small marker per reminder that has rung, so two windows never ring the same one; cleared when the reminder is done), `misses.jsonl` (each question Milo could not answer or do, with his reply or the error that stopped him, and each question whose answer you gave a 👎, so you can see what he should learn next; it never leaves the machine), `ratings.jsonl` (each 👍 or 👎 you give an answer, with the question, the answer and the brain), and `quarantine/` for a corrupt record set aside, never silently dropped). Every record carries **who wrote it** (the name you told Milo for your own notes, or "you", never your operating-system login; "Milo" for a note he proposed) and **when** | `<your project>/.milo/` | Only after you turn memory on for that project | Delete the folder. EchoMemory never deletes your notes: not on uninstall, not on Forget (a forgotten note stays as history and stops showing and recalling) |
 | **What's new, already said.** One small marker file per product and version (`echomemory-1.1.0.rang`, holding only the moment it was announced), so Milo announces an update once per machine, not once per window or editor | `~/.echotools/announced/` in your home folder | The first time Milo announces an update | Delete the folder; the next update is announced again |
 | **Today's countdown, already said.** One small marker file for the day (`day-2026-11-19.rang`, holding only the moment it was said), replaced each day, so Milo brings up a holiday or a meeting by himself once a day on this machine, not once per window or editor | `~/.echotools/countdown/` in your home folder | The first time Milo says a countdown by himself | Delete the folder; he may say today's again |
 | **Milo's two caches.** `tldr/` (a short TL;DR of `notes.md` or the newest summary, written by your brain the first time you ask for one and reused until the notes change; it is never treated as one of your notes) and `answers/` (Milo's answers to command questions built purely from the shipped guide, recycled when the same question comes again; never an answer that read your notes, the Inbox, the clock or your repository; cleared when the guide changes, and an answer you rate 👎 is removed). They live outside your project on purpose, so a repository can never carry one in | VS Code's storage for this extension, one folder per project (`caches/<project>/`) | The first time Milo needs one | Uninstalling the extension |
-| **`.milo/.gitignore`**, one line, `*`: the folder ignores itself, every file in it, so nothing in `.milo/` is committed. Your own `.gitignore` is never touched | inside `.milo/` | When memory is turned on | Removing it would let git see your notes |
+| **`.milo/.gitignore`**, one rule, `*`, under a one-line comment: the folder ignores itself, every file in it, so nothing in `.milo/` is committed. Your own `.gitignore` is never touched | inside `.milo/` | When memory is turned on | Removing it would let git see your notes |
 | **`.milo/.gitattributes`** (`* text eol=lf`): records are written with LF and compared byte for byte | inside `.milo/` | With the `.gitignore` | Leave it |
 | **Milo's security first pass.** On request only ("check my repo", or **Milo's security check** in the menu), Milo reads your repository the way git lists it: the names of tracked files, and the text of small tracked text files, looking for committed secret files and secret-shaped text, a `.gitignore` that misses `.env`, a lockfile, a security policy, and risky GitHub Actions settings. No AI, nothing sent anywhere. A secret's value is never written down, only the file and line where something secret-shaped appears. The result is a report that waits in your Inbox | The report, as a note in `.milo/` | Only when you ask | Forget the note |
 | **Milo's notes for you.** When you ask Milo to remember what you just told him, or to summarize one of your notes, the brain writes a few lines and Milo files them as a **proposal**: it waits in your Inbox, and only counts once you approve it | A note in `.milo/` | Only when you ask | Forget it in your Inbox |
 | **Your usage, when it's asked for.** When you ask Milo how much you have left: the newest limit numbers Codex wrote into its own session files under `~/.codex/sessions/` (percent used and reset time per window), and the numbers the session-limit step saved, if it is on. For Claude Code, Milo opens Claude Code's own panel, where **Account and Usage** shows the live numbers; he never reads Claude Code's login or tokens. EchoAvatar's break check-ins at three and five hours may ask for one line of the same Codex numbers and offer a **Check Claude usage** button. Read only; nothing leaves your machine | Nothing new: these are read where Codex and the step already keep them | Only when you ask, or click the button | Nothing to remove |
-| **The session-limit step (Claude Code).** A small script that Claude Code runs as its status line: it saves the session-limit numbers Claude Code gives a status line on a Pro or Max seat (the five-hour and seven-day percentages and their reset times) to `~/.echomemory/usage/claude-code.json`, then runs the status line you had before, with the same input, so it keeps showing. Milo reads that file and gives one heads-up at 85%, 90% and 95% of the five-hour window, with the time to reset; with no number, he says nothing (he never estimates a limit). Nothing leaves your machine | The script and `chain.json` (your previous status line) in `~/.echomemory/statusline/`; the `statusLine` entry in `~/.claude/settings.json`; the numbers in `~/.echomemory/usage/` | Only after you answer **Watch it** to one plain question (offered once, or **Watch my Claude Code session limit** in the command palette). Settings that cannot be read as JSON are never rewritten | **Stop watching my session limit** puts your own status line back exactly; uninstall does the same |
+| **The session-limit step (Claude Code).** A small script that Claude Code runs as its status line: it saves the session-limit numbers Claude Code gives a status line on a Pro or Max seat (the five-hour and seven-day percentages and their reset times) to `~/.echomemory/usage/claude-code.json`, then runs the status line you had before, with the same input, so it keeps showing. Milo reads that file and gives one heads-up at 85%, 90% and 95% of the five-hour window, with the time to reset; with no number, he says nothing (he never estimates a limit). Nothing leaves your machine | The script and `chain.json` (your previous status line) in `~/.echomemory/statusline/`; the `statusLine` entry in `~/.claude/settings.json` (or in `CLAUDE_CONFIG_DIR`'s folder when you set it); the numbers in `~/.echomemory/usage/` | Only after you answer **Watch it** to one plain question (offered once, or **Watch my Claude Code session limit** in the command palette). Settings that cannot be read as JSON are never rewritten | **Stop watching my session limit** puts your own status line back exactly; uninstall does the same |
 | **Milo's contacts.** The email addresses (and a name, when one was given) of people you invite to an EchoLive meeting, so you type each address once; with the time each was last used. Other people's addresses: never in your project folder, never in your notes or team memory, never synced, never sent anywhere by EchoMemory, and never written to the Output channel (it logs counts only) | the editor's global state for this extension, on this machine only | When you invite someone in EchoLive's **Book a meeting** | **Forget contacts (kept on this machine)** in the command palette: one, several, or all |
 | **Your name.** What you told Milo to call you | the editor's global state for this extension, on this machine only | When you answer Milo's question (skippable) | **What should Milo call you?** in the menu |
 | **The uninstall log.** A plain-text line saying whether the uninstall put your Claude Code status line back | `~/.echomemory/uninstall.log` | After uninstall | Delete it |
@@ -222,8 +273,8 @@ programs that may:
   time or date question is answered by the clock with no AI at all. Everything
   else is handed to **the brain you chose** (see **Milo's brain**). What goes:
   your sentence, the last three exchanges of this conversation, your newest
-  notes (printed from his records, up to 16,000 characters), the list of doors Milo may
-  open, and the control words. The brain may then call read-only tools, and
+  notes (printed from his records, up to 16,000 characters), the list of commands Milo may
+  use, and the control words. The brain may then call read-only tools, and
   what they return goes to it too: **memory_query** (a list of your notes by
   kind, state and time: id, who, when, state, first line), **memory_read**
   (one note's full text, `notes.md`, or the newest summary),
@@ -236,14 +287,13 @@ programs that may:
   EchoMemory works, generated from its own README and WHAT-MILO-DOES, and
   basic EchoTools tech support, generated from the same knowledge Milo uses on
   echotools.dev), and **offer_link** (a button to one of the team's links, by
-  name; see **Milo's link buttons**). One more tool, `milo_do`, opens one door
-  from a closed list: reads and Milo's body run on your word; a reminder you
-  clearly ask for at Milo's bar (your message opens on the ask and says no
-  "no") is set at once (up to three in one answer), and its notification
-  offers Undo, while any other reminder comes as a card and waits for your
-  yes; a note in your
-  own words, an approval or a forget comes back as a **proposal** and runs only
-  on your yes; a note Milo writes for you waits in your Inbox. Two of those
+  name; see **Milo's link buttons**). One more tool, `milo_do`, runs one command
+  from a closed list: reads and Milo's body run on your word; every reminder
+  he offers comes as a card and is set only on your yes (one per answer), and
+  its notification offers Undo; a note in your
+  own words comes back as a **proposal** and runs only on your yes; a note Milo
+  writes for you waits in your Inbox. Milo never approves or forgets a note:
+  asked to, he opens your Inbox, where only your own click does it. Two of those
   doors read your days, and what they return goes to the brain too:
   **Milo's calendar** (`echomemory.whatsOn`: your reminders, open and done,
   EchoLive's meetings and past calls with their titles, times and call ids,
@@ -294,7 +344,8 @@ programs that may:
   conclusions, and why a note has to say "code review pass" for the question
   "did we do a code review pass" to find it.
 - **Milo talks back** needs VS Code 1.101 or newer with Copilot signed in,
-  your own Ollama, or Claude with your own Anthropic API key; without a brain, Milo says so in one fixed sentence when you
+  your own Ollama, Claude with your own Anthropic API key, or another provider
+  with your own key; without a brain, Milo says so in one fixed sentence when you
   press the button.
 - **Windows and macOS.** A Mac is tested by the crew before each ship;
   nothing here is Windows-only by design.

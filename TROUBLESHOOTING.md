@@ -26,8 +26,9 @@ he speaks. Most mysteries end there.
   Milo asks once; "Not now" means he stays blind to them on purpose.
 
 ## Milo's talk answers are vague, or he can't open his doors
-- Milo thinks with your own Copilot in VS Code, your own Ollama, or Claude
-  with your own Anthropic API key. Small local models are weaker at quoting
+- Milo thinks with your own Copilot in VS Code, your own Ollama, Claude
+  with your own Anthropic API key, or another provider with your own key
+  (**Choose Another Provider for Milo's Brain**). Small local models are weaker at quoting
   and at opening doors; **Choose Milo's brain model** shows what you have and
   how big each is.
 - A brain setting in a project's `.vscode/settings.json` is ignored on
@@ -49,10 +50,10 @@ he speaks. Most mysteries end there.
 - Memory has to be on for the project: reminders live in its `.milo/`.
 
 ## Milo said a reminder waits for my yes, and no card came
-- A reminder Milo suggests (from a calendar question, or the fourth in one
-  answer) shows as a card in Milo's window, which needs EchoAvatar 1.3.0 or
-  newer. Update EchoAvatar, or just ask him again in your own words ("remind
-  me at 5 to…"): that one is set at once, with Undo.
+- When you ask Milo for a reminder, his card in Milo's window asks once, and
+  your yes sets it. The card needs EchoAvatar with Milo's window open: update
+  EchoAvatar, open Milo's window and ask again, or use **Pin a reminder** in
+  the EchoMemory menu, which sets one without the card.
 
 ## "How much do I have left?" shows no Claude Code number
 - Milo opens Claude Code's own panel, where **Account and Usage** shows the
