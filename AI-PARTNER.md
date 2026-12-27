@@ -27,7 +27,8 @@ their Inbox until they approve it.
 - **`.milo/` ignores itself in git.** Nothing in it is committed.
 - **Read it only if they ask you to.** It is their notebook.
 - **Ask Milo uses no AI**; talking to Milo uses the brain the person chose
-  (their Copilot, their Ollama, local or hosted, Claude with their own
+  (their Copilot, their Ollama, with a model on their machine or one that
+  runs on Ollama's servers, Claude with their own
   Anthropic API key, or another provider with their own key), only after they
   allowed it in a question naming the company, and that brain sees what they
   say and the notes Milo reads to answer.
@@ -60,5 +61,6 @@ their Inbox until they approve it.
 
 EchoVoice is Milo's voice, EchoAvatar his body, EchoMemory his memory, and
 EchoLive, video meetings inside the editor, works with EchoMemory: it keeps
-its calendar and meeting notes here. All free, by PiGON AI.
+its calendar and meeting notes here. EchoChat (private chat with friends) and
+EchoThemes (themes and icons) work on their own. All free, by PiGON AI.
 https://echotools.dev

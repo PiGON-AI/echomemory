@@ -65,7 +65,8 @@ regardless of this file.
 - Milo talks back (with EchoAvatar and EchoVoice): a spoken question about the
   notes is answered with quotes and no model; free speech goes to the brain the
   user chose, Copilot through `vscode.lm` in VS Code, their Ollama (local
-  host, loopback by default, or Ollama's hosted API with a key kept in
+  host, loopback by default, whose cloud models run on Ollama's servers and
+  are named that way, or Ollama's hosted API with a key kept in
   `SecretStorage`), or Claude through Anthropic's API with the user's own key
   (also in `SecretStorage`, never chosen automatically), or another
   OpenAI-compatible provider with the user's own key (a named preset uses its
@@ -96,8 +97,8 @@ regardless of this file.
   told. `echomemory.openClaudeUsage` opens Claude Code's own panel, where
   the live numbers are; EchoMemory never reads a Claude login or token.
 - Privacy: no telemetry; the only network code is `src/ollama.ts`, used
-  solely for the Ollama brain the user chose (their host, or ollama.com with
-  their key), `src/claudeTalk.ts`, used solely for the Claude brain the
+  solely for the Ollama brain the user chose (their host, which passes a cloud
+  model's text on to Ollama's servers, or ollama.com with their key), `src/claudeTalk.ts`, used solely for the Claude brain the
   user chose (Anthropic's API, their key, with prompt caching), and
   `src/providerWire.ts`, used solely for the other provider the user chose
   (its address, their key); a guard fails the package if

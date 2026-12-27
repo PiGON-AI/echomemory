@@ -15,7 +15,7 @@ promises in the present tense.
 
 ## What Milo does today
 
-**As of 2026-11-17 · EchoMemory 1.1.0 (preview)**
+**As of 2026-12-26 · EchoMemory 1.2.1 (preview)**
 
 ### The problem he solves
 
@@ -120,8 +120,8 @@ decide what you remember.
 Ask Milo about slash commands and skills in **Claude Code, Codex and Kimi
 Code**: what a command does, how to rename a session, what a skill is. He
 answers from a checked guide that ships with EchoMemory, never from a guess.
-Ask for help with EchoVoice, EchoAvatar or EchoLive and he answers from his support
-guide, and offers Milo's office (inside VS Code) for anything deeper.
+Ask for help with EchoVoice, EchoAvatar, EchoLive, EchoChat or EchoThemes and he
+answers from his support guide, and offers Milo's office (inside VS Code) for anything deeper.
 
 ### Checks
 
@@ -140,7 +140,8 @@ guide, and offers Milo's office (inside VS Code) for anything deeper.
   server.
 - **Milo's brain is the one exception.** When you talk to Milo, what you
   say, and any notes he reads to answer you, go to the brain you chose: your
-  own Copilot, your own Ollama (on your machine, or hosted with your key),
+  own Copilot, your own Ollama (a model on your machine, or one that runs on
+  Ollama's servers),
   Claude with your own Anthropic key (billed to your Anthropic account), or
   another provider with your own key (OpenAI, Gemini and more). Milo asks you
   first, naming the company, and again whenever that changes.

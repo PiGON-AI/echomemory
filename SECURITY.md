@@ -8,8 +8,9 @@ reports that test them are welcome and will be answered.
 What EchoMemory promises, so you know what to test:
 
 - **No telemetry, no server, no account.** The only network code is the
-  brain you choose: the Ollama brain, to the host you set (or ollama.com
-  with your key); the Claude brain, to Anthropic's API with your own key; or
+  brain you choose: the Ollama brain, to the host you set (your Ollama
+  passes a cloud model's text on to Ollama's servers), or ollama.com with your
+  key; the Claude brain, to Anthropic's API with your own key; or
   another provider you pick (OpenAI, Google Gemini, Grok, Perplexity, Kimi,
   DeepSeek, Mistral, Cohere, OpenRouter, or an address you type), with your
   own key. Copilot runs through VS Code itself. A guard fails the package if

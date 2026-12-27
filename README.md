@@ -66,10 +66,10 @@ in the package, so Milo stays light.
 
 ## Milo says what's new
 
-The first time a window opens after EchoVoice, EchoAvatar, EchoMemory or
-EchoLive updates, Milo says hello (by the name you gave him, or "Hello, Code Peep!") and
+The first time a window opens after EchoMemory updates, Milo says hello (by the name you gave him, or "Hello, Code Peep!") and
 what the release brings, in his own voice, and a notification offers the full
-release notes, read from each extension's own
+release notes of every EchoTool you have (EchoVoice, EchoAvatar, EchoMemory,
+EchoLive, EchoChat and EchoThemes), read from each extension's own
 notes on your machine. He says it once per release on a machine, however many
 windows or editors you have open. **What's new, Milo?** in the EchoMemory menu opens
 the same page any time.
@@ -136,8 +136,9 @@ your Inbox.
 
 **Milo's brain.** In VS Code it's your own Copilot. In editors without
 Copilot (the Antigravity IDE, Cursor, Windsurf), or in VS Code if you prefer,
-it's your own **Ollama**: a model downloaded on your machine, or Ollama's
-hosted models with your API key. Or **Claude**, with your own Anthropic API
+it's your own **Ollama**: a model downloaded on your machine, or one that runs
+on Ollama's servers (a cloud model in your Ollama, or a hosted one with your
+API key). Or **Claude**, with your own Anthropic API
 key, billed to your Anthropic account; Milo never picks it by himself. Or
 **another provider** with your own key: OpenAI, Google Gemini, Grok,
 Perplexity, Kimi, DeepSeek, Mistral, Cohere, OpenRouter, or an address you
@@ -148,14 +149,17 @@ its size and one line saying where your words go, or asks for your Ollama key
 first when there is nothing to choose. Keys are kept in VS Code's secret store,
 never in settings.
 
-<img src="images/brain-choice.png" width="420" alt="Choose Milo's brain: Claude with your own Anthropic API key, Copilot in this editor (today), Ollama on this machine or hosted with your key, and Another provider: OpenAI, Gemini, Grok, Kimi and more" />
+<img src="images/brain-choice.png" width="420" alt="Choose Milo's brain: Claude with your own Anthropic API key (today), Copilot, which this editor doesn't have, Ollama on this machine or on Ollama's servers, and Another provider: OpenAI, Gemini, Grok, Kimi and more" />
 
 <img src="images/brain-providers.png" width="420" alt="Choose another provider for Milo's brain: OpenAI, Google Gemini, Grok (xAI), Perplexity (talk only), Kimi (Moonshot), DeepSeek, Mistral, Cohere, OpenRouter and Custom (OpenAI-compatible), each with your own key, billed to your own account" />
 
 **Milo asks first.** Before anything of yours goes to a brain, Milo asks you
 once, in a sentence that names the company your words go to. He asks again
 when those words or the company change (a new model from the same company
-doesn't ask again). Say no and nothing is sent. **Turn Milo's brain off** in the
+doesn't ask again; going from an Ollama model on your computer to one of
+Ollama's cloud models does). Before he sends anything to a model he told you
+runs in your own Ollama, he checks with that Ollama that it still does, and
+sends nothing when he can't tell. Say no and nothing is sent. **Turn Milo's brain off** in the
 EchoMemory menu, or turning his brain off in EchoAvatar, turns it off
 everywhere until you allow it again.
 
@@ -165,8 +169,8 @@ everywhere until you allow it again.
   telemetry.
 - **Milo's brain is the one exception.** When you talk to Milo, what you say,
   and any of your notes he reads to answer you, go to the brain you chose:
-  Copilot (hosted by GitHub), Ollama's hosted models (with your key), Claude
-  (Anthropic's API, with your key), or Ollama on your machine, where nothing
+  Copilot (hosted by GitHub), Ollama's servers (its cloud and hosted models), Claude
+  (Anthropic's API, with your key), or an Ollama model that runs on your machine, where nothing
   leaves it. **Ask Milo** never uses a brain.
 - **Reminders, the calendar and contacts are kept on this machine.** When
   you ask Milo about your days, the reminders and meetings he reads to answer

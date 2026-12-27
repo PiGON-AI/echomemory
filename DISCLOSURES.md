@@ -78,8 +78,15 @@ goes to a brain, and which brain depends on your editor and your settings:
 - **Ollama, a local model** (the default where there is no Copilot: the
   Antigravity IDE, Cursor, Windsurf, or VS Code if you choose it): the same
   text goes to your Ollama at `echomemory.brainHost`, `http://127.0.0.1:11434`
-  unless you change it. A model whose name ends in `-cloud` runs on Ollama's
-  servers through your local Ollama, and the picker says so.
+  unless you change it. A model whose name ends in `-cloud` or `:cloud` runs on
+  Ollama's servers through your local Ollama; the picker and Milo's question
+  both say so, also when you gave a cloud model a name of your own. To know,
+  EchoMemory asks your Ollama for its list of models, which marks the cloud
+  ones, when it needs to say which brain is on. When the model runs in your
+  own Ollama, it asks again right before each send. That request carries none
+  of your words. If Ollama doesn't answer or doesn't list such a model,
+  nothing is sent. A model already named as Ollama's cloud isn't checked
+  again before a send, and neither is Ollama's hosted service below.
 - **Ollama, hosted**: the same text goes to Ollama's servers with the API key
   you stored. The key lives in VS Code's **secret store** on this machine,
   never in a settings file (settings sync and get shared); **Set Ollama API
@@ -125,7 +132,8 @@ you are; the time zone is as close as Milo gets, on purpose.
 
 Which brain is on is never hidden: Milo's strip in EchoAvatar's window says
 "brain on" with the brain in brackets, Copilot, Ollama local, Ollama cloud,
-Claude or the provider you chose, and every answer in the Output channel names
+Claude or the provider you chose (for an Ollama on another computer the strip
+may show no name), and every answer in the Output channel names
 the brain that gave it. The Output channel never shows your question, Milo's
 answer or a note's words: only their length, how many actions ran, and which
 brain answered. All of them are your own; Copilot, Ollama cloud, Claude
@@ -158,12 +166,17 @@ with the company your words go to named in the sentence:
 
 - **Who is named.** Claude, by Anthropic; GitHub Copilot in your editor (and,
   when Copilot can't answer and you set Ollama as its fallback, that Ollama
-  too); Ollama on your computer, Ollama (ollama.com), or Ollama at the host you
-  set; the provider you chose under **Another provider**, where OpenRouter is
+  too); Ollama on your computer, Ollama (ollama.com), Ollama at the host you
+  set, or, for a cloud model run through one of those, Ollama's servers
+  (ollama.com) first; the provider you chose under **Another provider**, where OpenRouter is
   named as passing it on to the model's maker; for a custom address, its host
   as you typed it. A model's name is never in the sentence.
 - **Asked again** whenever its words change or the company does, including a
-  new custom address. A new model from the same company doesn't ask again.
+  new custom address. A new model from the same company doesn't ask again;
+  going from an Ollama model on your computer to an Ollama cloud model does.
+  Before 1.2.1 the question said "Ollama on your computer" for cloud models
+  run through it too, which was wrong, so anyone whose yes named the wrong
+  place is asked again before the next send.
 - **Every way in asks the same.** Milo's bar, EchoAvatar's button, Milo's
   window and a question asked in an EchoLive call all pass the same check. If
   you say no, nothing is sent, and Milo says "Milo's brain is off until you
@@ -225,8 +238,9 @@ do:
   only yours**. Lines are collected only while Milo takes notes, and the
   other people see "Milo is taking notes" on their screen before he hears a
   word. If your brain is an online service (Copilot, Ollama's hosted models,
-  Claude or another provider), the transcript goes to it; with Ollama on your machine, it
-  stays with you. The draft then waits in your Inbox like any meeting note.
+  Claude or another provider), the transcript goes to it. Only a model that
+  runs entirely on your computer keeps it there: an Ollama cloud model, even
+  through the Ollama on your computer, sends it to Ollama's servers. The draft then waits in your Inbox like any meeting note.
 - **Read a time** (`echomemory.whenIs`): turns words like "tomorrow at 3 pm"
   into a moment, by date math.
 - **Contacts** (`echomemory.addContacts`, `echomemory.contacts`): saves and
@@ -237,6 +251,42 @@ do:
 Any extension installed in your editor can run another extension's commands;
 that is how VS Code works. EchoLive uses only the doors above, and everything
 it files as a note arrives as a proposal.
+
+## Who else reads the name you gave Milo
+
+The name you told Milo to call you is part of the small status EchoMemory
+shares inside your editor (`echomemory.pulse`). The name is there whenever you
+gave one, even in a folder where memory is off. The rest of the status is:
+
+- whether memory is on in this folder;
+- how many of this project's approved notes are in use, and when the newest of
+  those was made and its first line (what is yours alone, like your reminders,
+  is not in this count);
+- how many notes wait in your Inbox, of every kind, and for up to five of them
+  the id, the first line, who wrote it, through what (when that's known), and
+  when;
+- how many reminders are due;
+- which brain Milo uses, and its model when one is known.
+
+A first line is cut at 120 characters. Sharing the status with another
+extension happens on your computer. **Milo's brain can ask for it too**: when
+you talk to Milo, the brain may check the status to answer you, and then up to
+1,200 characters of it, which can include your name and the first lines of
+notes you haven't approved yet, go to the brain you chose (see **Milo's
+brain**). Only a model that runs entirely on your
+computer keeps that status there. An Ollama cloud model, even through the
+Ollama on your computer, sends it to Ollama's servers.
+
+- **EchoAvatar** shows that status in Milo's window, and from its 1.5.0 he
+  wishes you a Happy New Year by name. If you chose an online voice in
+  EchoVoice, the name goes to that voice company in the words he speaks, like
+  everything else he says.
+- **EchoChat**, from its 0.2.0, uses only the name, to fill in an empty **Your
+  name** field. You can change it, and your friends get it only after you save
+  or say yes.
+
+As above, any other extension you install could ask for the same status.
+Change the name with **What should Milo call you?** in the menu.
 
 ## Storage: what's on your disk, when it gets there, and how to remove it
 
@@ -293,7 +343,11 @@ programs that may:
   its notification offers Undo; a note in your
   own words comes back as a **proposal** and runs only on your yes; a note Milo
   writes for you waits in your Inbox. Milo never approves or forgets a note:
-  asked to, he opens your Inbox, where only your own click does it. Two of those
+  asked to, he opens your Inbox, where only your own click does it. One of those
+  doors is **Milo's status** (`echomemory.pulse`): your name, counts, the first
+  lines of this project's newest approved note and of up to five waiting notes, reminders
+  due and which brain is on (see **Who else reads the name you gave Milo**).
+  Two more
   doors read your days, and what they return goes to the brain too:
   **Milo's calendar** (`echomemory.whatsOn`: your reminders, open and done,
   EchoLive's meetings and past calls with their titles, times and call ids,
